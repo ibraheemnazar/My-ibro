@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Root Theme Variables ===== */
+:root {
+  --background-start: 245, 243, 255;  /* soft lavender */
+  --background-end: 236, 254, 255;    /* light sky blue */
+  --foreground-rgb: 35, 35, 45;       /* dark gray-blue text */
+  --accent-rgb: 236, 72, 153;         /* pink accent */
+  --card-rgb: 255, 255, 255;          /* white card */
+  --border-rgb: 230, 230, 240;        /* soft border */
+}
+
+/* ===== Body ===== */
+body {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--background-start)) 0%,
+    rgb(var(--background-end)) 100%
+  );
+  color: rgb(var(--foreground-rgb));
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  line-height: 1.6;
+}
+
+/* ===== Headings ===== */
+h1, h2, h3, h4, h5, h6 {
+  color: rgb(var(--accent-rgb));
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Links ===== */
+a {
+  color: rgb(var(--accent-rgb));
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+  color: rgb(219, 39, 119); /* slightly deeper pink */
+  text-shadow: 0 0 6px rgba(236, 72, 153, 0.3);
+}
+
+/* ===== Cards ===== */
+.card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--border-rgb), 0.4);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Buttons ===== */
+.btn {
+  background: linear-gradient(
+    135deg,
+    rgba(236, 72, 153, 1) 0%,
+    rgba(192, 132, 252, 1) 100%
+  );
+  color: white;
+  padding: 0.6rem 1.3rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: none;
+  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+}
+
+/* ===== Inputs ===== */
+input, textarea {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(var(--border-rgb), 0.4);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  width: 100%;
+  outline: none;
+  color: rgb(var(--foreground-rgb));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: rgb(var(--accent-rgb));
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+}
+
+/* ===== Smooth Transitions ===== */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+}
